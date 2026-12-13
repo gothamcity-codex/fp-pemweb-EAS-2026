@@ -1,0 +1,60 @@
+erDiagram
+    Ruangan o|--o{ Peminjaman : dipinjam
+    Peminjaman ||--o{ DetailPeminjaman : memiliki
+    Alat ||--o{ DetailPeminjaman : dirinci
+    Alat ||--o{ AlatKategori : memiliki
+    Kategori ||--o{ AlatKategori : mengelompokkan
+    Peminjaman ||--o{ LogAktivitas : mencatat
+
+    Ruangan {
+        int id PK
+        string kodeRuangan UK
+        string namaRuangan
+        int kapasitas
+        string lokasi
+    }
+    Kategori {
+        int id PK
+        string namaKategori UK
+    }
+    Alat {
+        int id PK
+        string kodeAlat UK
+        string namaAlat
+        int stokTotal
+        int stokTersedia
+    }
+    AlatKategori {
+        int alatId PK, FK
+        int kategoriId PK, FK
+    }
+    Peminjaman {
+        int id PK
+        string kodePeminjaman UK
+        string namaPeminjam
+        string nrpNip
+        string keperluan
+        date tanggalPinjam
+        string jamMulai
+        string jamSelesai
+        int ruanganId FK "opsional"
+        enum status
+        string alasanTolak "opsional"
+        datetime createdAt
+    }
+    %% Pasangan peminjamanId dan alatId harus unik.
+    DetailPeminjaman {
+        int id PK
+        int peminjamanId FK
+        int alatId FK
+        int jumlah
+    }
+    LogAktivitas {
+        int id PK
+        int peminjamanId FK
+        string aksi
+        enum statusLama "opsional"
+        enum statusBaru
+        string keterangan
+        datetime createdAt
+    }

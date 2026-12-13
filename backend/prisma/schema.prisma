@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum StatusPeminjaman {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+  DIKEMBALIKAN
+}
+
+model Ruangan {
+  id          Int          @id @default(autoincrement())
+  kodeRuangan String       @unique
+  namaRuangan String
+  kapasitas   Int
+  lokasi      String
+  peminjaman  Peminjaman[]
+}
+
+model Kategori {
+  id           Int            @id @default(autoincrement())
+  namaKategori String         @unique
+  alatKategori AlatKategori[]
+}
+
+model Alat {
+  id               Int                @id @default(autoincrement())
+  kodeAlat         String             @unique
+  namaAlat         String
+  stokTotal        Int
+  stokTersedia     Int
+  alatKategori     AlatKategori[]
+  detailPeminjaman DetailPeminjaman[]
+}
+
+model AlatKategori {
+  alatId     Int
+  kategoriId Int
+  alat       Alat     @relation(fields: [alatId], references: [id], onDelete: Cascade)
+  kategori   Kategori @relation(fields: [kategoriId], references: [id], onDelete: Cascade)
+
+  @@id([alatId, kategoriId])
+}
+
+model Peminjaman {
+  id               Int                @id @default(autoincrement())
+  kodePeminjaman   String             @unique
+  namaPeminjam     String
+  nrpNip           String
+  keperluan        String
+  tanggalPinjam    DateTime           @db.Date
+  jamMulai         String             @db.VarChar(5)
+  jamSelesai       String             @db.VarChar(5)
+  ruanganId        Int?
+  ruangan          Ruangan?           @relation(fields: [ruanganId], references: [id], onDelete: Restrict)
+  status           StatusPeminjaman   @default(DIAJUKAN)
+  alasanTolak      String?
+  createdAt        DateTime           @default(now())
+  detailPeminjaman DetailPeminjaman[]
+  logAktivitas     LogAktivitas[]
+
+  @@index([ruanganId, tanggalPinjam, status])
+}
+
+model DetailPeminjaman {
+  id           Int        @id @default(autoincrement())
+  peminjamanId Int
+  alatId       Int
+  jumlah       Int
+  peminjaman   Peminjaman @relation(fields: [peminjamanId], references: [id], onDelete: Cascade)
+  alat         Alat       @relation(fields: [alatId], references: [id], onDelete: Restrict)
+
+  @@unique([peminjamanId, alatId])
+}
+
+model LogAktivitas {
+  id           Int               @id @default(autoincrement())
+  peminjamanId Int
+  aksi         String
+  statusLama   StatusPeminjaman?
+  statusBaru   StatusPeminjaman
+  keterangan   String
+  createdAt    DateTime          @default(now())
+  peminjaman   Peminjaman        @relation(fields: [peminjamanId], references: [id], onDelete: Cascade)
+}
