@@ -1,9 +1,8 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const prisma = require('./db');
 const app = express();
 
-// Aplikasi demo lokal. Tidak memakai autentikasi sesuai scope kelompok.
 app.use(cors({ origin: /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/ }));
 app.use(express.json());
 
@@ -17,7 +16,7 @@ app.get('/api/health', async (req, res, next) => {
 });
 app.use('/api/peminjaman', require('./routes/peminjaman'));
 app.use('/api/dashboard', require('./routes/dashboard'));
-// Anggota 2/3: daftarkan router master di sini.
+app.use('/api', require('./routes/master'));
 
 app.use((req, res) => res.status(404).json({ message: 'Endpoint tidak ditemukan.' }));
 app.use((error, req, res, _next) => {
