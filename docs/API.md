@@ -14,7 +14,7 @@ Request setujui: `{ "status": "DISETUJUI" }`; tolak: `{ "status": "DITOLAK", "al
 
 ### GET /api/dashboard
 
-Query opsional: `search`, `status`, `jenisPeminjaman` (`ruangan`, `alat`, `keduanya`), `kategoriId` (integer). Gabungan filter memakai AND; search cocok dengan namaPeminjam, kodePeminjaman, atau keperluan secara case-insensitive. Kategori mencocokkan pengajuan yang mempunyai setidaknya satu alat dalam kategori tersebut. Tidak menghitung pengajuan dua kali walaupun lebih dari satu alat cocok. Parameter page/limit tidak membatasi dashboard.
+Query opsional: `search`, `status`, `jenisPeminjaman` (`ruangan`, `alat`, `keduanya`), `kategoriId` (integer). Gabungan filter memakai AND; search cocok dengan namaPeminjam, kodePeminjaman, nrpNip, atau keperluan secara case-insensitive. Kategori mencocokkan pengajuan yang mempunyai setidaknya satu alat dalam kategori tersebut. Tidak menghitung pengajuan dua kali walaupun lebih dari satu alat cocok. Parameter page/limit tidak membatasi dashboard.
 
 ```json
 {
@@ -32,10 +32,10 @@ Query opsional: `search`, `status`, `jenisPeminjaman` (`ruangan`, `alat`, `kedua
 
 Contoh disingkat: API sebenarnya menyertakan semua pilihan filter. UI dashboard memakai pilihan dari API.
 
-## Rancangan endpoint yang BELUM dibuat
+## Endpoint anggota 2 dan 3
 
 ### Anggota 2
-- `GET /api/peminjaman?search=&status=&jenisPeminjaman=&kategoriId=&sortBy=createdAt&order=desc&page=1&limit=5` → `{ data: [...], pagination: { page, limit, total, totalPages } }`. Gunakan `filterPeminjaman(req.query)` dari `backend/lib/filter.js` untuk where pada findMany dan count. Validasi page/limit/sort; sortBy whitelist `createdAt`, `tanggalPinjam`, `namaPeminjam`, `kodePeminjaman`, `status`. Gunakan id sebagai tie breaker untuk paging stabil. Default limit 5 agar 15 data seed terbagi tiga halaman.
+- `GET /api/peminjaman?search=&status=&jenisPeminjaman=&kategoriId=&sortBy=createdAt&order=desc&page=1&limit=5` → `{ data: [...], meta: { page, limit, total, totalPages } }`. Gunakan `filterPeminjaman(req.query)` dari `backend/lib/filter.js` untuk where pada findMany dan count. Validasi page/limit/sort; sortBy whitelist `createdAt`, `tanggalPinjam`, `namaPeminjam`, `kodePeminjaman`, `status`. Gunakan id sebagai tie breaker untuk paging stabil. Default limit 5 agar 15 data seed terbagi tiga halaman.
 - `GET /api/peminjaman/:id` → `{data: {...peminjaman, ruangan, detailPeminjaman: [{...detail, alat}], logAktivitas: [...]}}`. Urutkan log `createdAt` dan `id`.
 - `GET /api/ruangan`, `/api/alat`, `/api/kategori` → `{data:[...]}` (semua pilihan untuk dropdown, tanpa paging). Untuk dropdown kategori gunakan namaKategori, untuk alat gunakan namaAlat dan stokTersedia, ruangan gunakan namaRuangan.
 
@@ -68,3 +68,7 @@ Untuk master alat, stok awal tersedia = stokTotal. Jika stokTotal diedit, stokTe
 Backend: tambahkan GET, POST, PUT, DELETE ke `routes/peminjaman.js` tanpa mengubah route PATCH. Daftarkan router master di `app.js` sebelum middleware 404. Pakai Prisma singleton `backend/db.js`; jangan buat PrismaClient di setiap route. `lib/status.js` menyediakan STATUS, idValid, gagal. `lib/filter.js` dipakai daftar dan dashboard.
 
 Frontend: tambah `src/pages/Peminjaman.jsx`, `DetailPeminjaman.jsx`, `FormPeminjaman.jsx`, `Inventaris.jsx` atau nama yang disepakati. Daftarkan route `/peminjaman`, `/peminjaman/:id`, `/peminjaman/baru`, `/inventaris` di App.jsx. Ubah label navigasi yang belum aktif menjadi Link setelah halaman ada. Ikuti tampilan dashboard (Tailwind slate, latar abu terang, kartu putih). Gunakan `api('/peminjaman/...', {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(...)})` dan tangani loading/error. Jangan lupa dropdown dari backend. Setelah anggota 2/3 menambah API, uji alur melalui UI.
+
+## Catatan implementasi anggota 3
+
+Master alat menerima `kodeAlat`, `namaAlat`, `stokTotal` dan `kategoriIds` (array ID). Master ruangan menerima `kodeRuangan`, `namaRuangan`, `kapasitas`, `lokasi`; kategori menerima `namaKategori`. POST mengembalikan HTTP 201, PUT/DELETE HTTP 200. DELETE mengembalikan `{message}`. GET list master tetap menggunakan endpoint anggota 2. Kategori yang masih terhubung ke alat tidak boleh dihapus; lepaskan relasinya melalui edit alat terlebih dahulu. Kode peminjaman dibuat dengan UUID. Status dan stok tidak dapat diatur melalui payload formulir.

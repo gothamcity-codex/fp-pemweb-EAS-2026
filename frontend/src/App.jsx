@@ -2,6 +2,8 @@
 import Dashboard from './pages/Dashboard';
 import DaftarPeminjaman from './pages/DaftarPeminjaman';
 import DetailPeminjaman from './pages/DetailPeminjaman';
+import FormPeminjaman from './pages/FormPeminjaman';
+import Inventaris from './pages/Inventaris';
 
 export default function App() {
   return (
@@ -15,7 +17,7 @@ export default function App() {
           <nav className="flex flex-wrap gap-5 text-sm">
             <Link to="/" className="font-semibold hover:text-slate-200">Dashboard</Link>
             <Link to="/peminjaman" className="font-semibold hover:text-slate-200">Peminjaman</Link>
-            <span className="text-slate-400">Inventaris</span>
+            <Link to="/inventaris" className="font-semibold hover:text-slate-200">Inventaris</Link>
           </nav>
         </div>
       </header>
@@ -26,8 +28,10 @@ export default function App() {
           <Route path="/peminjaman/:id" element={<DetailPeminjaman />} />
           <Route
             path="/peminjaman/baru"
-            element={<div className="rounded-xl border bg-white p-6">Halaman Form Peminjaman (Tugas Anggota 3)</div>}
+            element={<FormPeminjaman />}
           />
+          <Route path="/peminjaman/:id/edit" element={<FormPeminjaman />} />
+          <Route path="/inventaris" element={<Inventaris />} />
           <Route
             path="*"
             element={<div>Halaman tidak ditemukan. <Link className="underline" to="/">Kembali ke dashboard</Link></div>}

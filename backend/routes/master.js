@@ -40,4 +40,6 @@ router.get('/kategori', async (req, res, next) => {
   }
 });
 
+require('../lib/anggota3').registerMaster(router, prisma);
+
 module.exports = router;

@@ -1,0 +1,180 @@
+﻿TAP version 13
+# Subtest: form menerima ruangan saja, alat saja, dan keduanya
+ok 1 - form menerima ruangan saja, alat saja, dan keduanya
+  ---
+  duration_ms: 2.0559
+  type: 'test'
+  ...
+# Subtest: form menolak tanggal, jam, pilihan, jumlah dan duplikasi yang tidak valid
+ok 2 - form menolak tanggal, jam, pilihan, jumlah dan duplikasi yang tidak valid
+  ---
+  duration_ms: 1.0648
+  type: 'test'
+  ...
+# Subtest: status, kode dan stok bebas tidak diterima dari payload
+ok 3 - status, kode dan stok bebas tidak diterima dari payload
+  ---
+  duration_ms: 0.9272
+  type: 'test'
+  ...
+# Subtest: search NRP/NIP tersedia pada filter bersama daftar dan dashboard
+ok 4 - search NRP/NIP tersedia pada filter bersama daftar dan dashboard
+  ---
+  duration_ms: 0.332
+  type: 'test'
+  ...
+# Subtest: POST membentuk pengajuan DIAJUKAN dengan kode unik dan log AJUKAN
+ok 5 - POST membentuk pengajuan DIAJUKAN dengan kode unik dan log AJUKAN
+  ---
+  duration_ms: 0.901
+  type: 'test'
+  ...
+# Subtest: edit dan hapus pengajuan disetujui ditolak
+ok 6 - edit dan hapus pengajuan disetujui ditolak
+  ---
+  duration_ms: 0.4347
+  type: 'test'
+  ...
+# Subtest: perubahan stok mempertahankan jumlah yang sedang dipinjam
+ok 7 - perubahan stok mempertahankan jumlah yang sedang dipinjam
+  ---
+  duration_ms: 0.5032
+  type: 'test'
+  ...
+# Seed selesai: 15 pengajuan, 2 ruangan, 3 alat, 3 kategori.
+# Database sudah berisi data. Seed dilewati.
+# Subtest: setujui: stok dua alat berkurang, status dan log tersimpan
+ok 8 - setujui: stok dua alat berkurang, status dan log tersimpan
+  ---
+  duration_ms: 3.115
+  type: 'test'
+  ...
+# Subtest: kembalikan: seluruh stok pulih dan log tercatat
+ok 9 - kembalikan: seluruh stok pulih dan log tercatat
+  ---
+  duration_ms: 0.6387
+  type: 'test'
+  ...
+# Subtest: stok kedua habis: perubahan alat pertama ikut batal
+ok 10 - stok kedua habis: perubahan alat pertama ikut batal
+  ---
+  duration_ms: 0.6535
+  type: 'test'
+  ...
+# Subtest: log gagal: stok dan status ikut batal
+ok 11 - log gagal: stok dan status ikut batal
+  ---
+  duration_ms: 0.3112
+  type: 'test'
+  ...
+# Subtest: persetujuan ganda tidak mengurangi stok dua kali
+ok 12 - persetujuan ganda tidak mengurangi stok dua kali
+  ---
+  duration_ms: 0.4273
+  type: 'test'
+  ...
+# Subtest: pengembalian ganda tidak menambah stok dua kali
+ok 13 - pengembalian ganda tidak menambah stok dua kali
+  ---
+  duration_ms: 0.5269
+  type: 'test'
+  ...
+# Subtest: penolakan mencatat alasan tanpa mengubah stok dan terkunci
+ok 14 - penolakan mencatat alasan tanpa mengubah stok dan terkunci
+  ---
+  duration_ms: 0.2811
+  type: 'test'
+  ...
+# Subtest: status ilegal diajukan langsung kembali ditolak
+ok 15 - status ilegal diajukan langsung kembali ditolak
+  ---
+  duration_ms: 0.1505
+  type: 'test'
+  ...
+# Subtest: alasan penolakan kosong ditolak
+ok 16 - alasan penolakan kosong ditolak
+  ---
+  duration_ms: 1.1308
+  type: 'test'
+  ...
+# Subtest: jadwal ruangan bertabrakan: stok/status tidak berubah
+ok 17 - jadwal ruangan bertabrakan: stok/status tidak berubah
+  ---
+  duration_ms: 0.9293
+  type: 'test'
+  ...
+# Subtest: jadwal bersebelahan tepat 10:00 tidak bentrok
+ok 18 - jadwal bersebelahan tepat 10:00 tidak bentrok
+  ---
+  duration_ms: 0.7683
+  type: 'test'
+  ...
+# Subtest: ruangan saja tanpa alat berhasil
+ok 19 - ruangan saja tanpa alat berhasil
+  ---
+  duration_ms: 0.4313
+  type: 'test'
+  ...
+# Subtest: alat saja berhasil
+ok 20 - alat saja berhasil
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: pengajuan tanpa ruangan dan alat ditolak
+ok 21 - pengajuan tanpa ruangan dan alat ditolak
+  ---
+  duration_ms: 0.2339
+  type: 'test'
+  ...
+# Subtest: input ID/status salah serta ID tidak ditemukan
+ok 22 - input ID/status salah serta ID tidak ditemukan
+  ---
+  duration_ms: 0.5506
+  type: 'test'
+  ...
+# Subtest: konflik serializable P2034 menjadi HTTP 409
+ok 23 - konflik serializable P2034 menjadi HTTP 409
+  ---
+  duration_ms: 0.3966
+  type: 'test'
+  ...
+# Subtest: filter search/status/jenis/kategori dapat digabung tanpa menimpa relasi
+ok 24 - filter search/status/jenis/kategori dapat digabung tanpa menimpa relasi
+  ---
+  duration_ms: 0.4014
+  type: 'test'
+  ...
+# Subtest: filter invalid ditolak
+ok 25 - filter invalid ditolak
+  ---
+  duration_ms: 0.4611
+  type: 'test'
+  ...
+# Subtest: dashboard menghitung semua 15 record tanpa skip/take
+ok 26 - dashboard menghitung semua 15 record tanpa skip/take
+  ---
+  duration_ms: 0.7142
+  type: 'test'
+  ...
+# Subtest: dashboard kosong memberi semua status dan jenis bernilai nol
+ok 27 - dashboard kosong memberi semua status dan jenis bernilai nol
+  ---
+  duration_ms: 0.361
+  type: 'test'
+  ...
+# Subtest: seed: 15 pengajuan, stok sesuai pinjaman aktif, log lengkap dan tidak menimpa
+ok 28 - seed: 15 pengajuan, stok sesuai pinjaman aktif, log lengkap dan tidak menimpa
+  ---
+  duration_ms: 6.6386
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.3029

@@ -7,7 +7,7 @@ function filterPeminjaman(query = {}) {
   if (search !== undefined && search !== '') {
     if (typeof search !== 'string') gagal('Search tidak valid.');
     if (search.trim()) {
-      where.OR = ['namaPeminjam', 'kodePeminjaman', 'keperluan'].map(field => ({
+      where.OR = ['namaPeminjam', 'kodePeminjaman', 'nrpNip', 'keperluan'].map(field => ({
         [field]: { contains: search.trim(), mode: 'insensitive' }
       }));
     }

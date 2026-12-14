@@ -21,19 +21,9 @@ router.get('/', async (req, res, next) => {
     const limitNum = Math.max(1, Math.min(50, parseInt(limit, 10) || 5));
     const skip = (pageNum - 1) * limitNum;
 
-    const where = filterPeminjaman({ status, jenisPeminjaman, kategoriId });
+    const where = filterPeminjaman({ search, status, jenisPeminjaman, kategoriId });
 
-    if (typeof search === 'string' && search.trim()) {
-      const q = search.trim();
-      const searchClause = {
-        OR: ['kodePeminjaman', 'namaPeminjam', 'nrpNip', 'keperluan'].map((field) => ({
-          [field]: { contains: q, mode: 'insensitive' },
-        })),
-      };
-      where.AND = [...(where.AND || []), searchClause];
-    }
-
-    const allowedSort = ['createdAt', 'tanggalPinjam', 'namaPeminjam', 'status'];
+    const allowedSort = ['createdAt', 'tanggalPinjam', 'namaPeminjam', 'kodePeminjaman', 'status'];
     const sortField = allowedSort.includes(sortBy) ? sortBy : 'createdAt';
     const sortOrder = order === 'asc' ? 'asc' : 'desc';
 
@@ -52,7 +42,7 @@ router.get('/', async (req, res, next) => {
             },
           },
         },
-        orderBy: { [sortField]: sortOrder },
+        orderBy: [{ [sortField]: sortOrder }, { id: sortOrder }],
         skip,
         take: limitNum,
       }),
@@ -118,5 +108,7 @@ router.patch('/:id/status', async (req, res, next) => {
     next(error);
   }
 });
+
+require('../lib/anggota3').registerPeminjaman(router, prisma);
 
 module.exports = router;
