@@ -1,11 +1,12 @@
 ﻿import { useEffect, useState, useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import StatusBadge from '../components/StatusBadge';
 import AlertBanner from '../components/AlertBanner';
 
 export default function DetailPeminjaman() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -62,6 +63,15 @@ export default function DetailPeminjaman() {
     }
   };
 
+  const handleDelete = async () => {
+    if (submitting || !window.confirm('Hapus pengajuan ini?')) return;
+    setSubmitting(true); setError(''); setSuccess('');
+    try {
+      await api(`/peminjaman/${id}`, { method: 'DELETE' });
+      navigate('/peminjaman');
+    } catch (err) { setError(err.message); } finally { setSubmitting(false); }
+  };
+
   if (loading) {
     return <div className="p-8 text-center text-slate-500">Memuat detail peminjaman...</div>;
   }
@@ -91,6 +101,12 @@ export default function DetailPeminjaman() {
 
       <AlertBanner type="error" message={error} onClose={() => setError('')} />
       <AlertBanner type="success" message={success} onClose={() => setSuccess('')} />
+      {data.status === 'DIAJUKAN' && (
+        <div className="flex gap-3">
+          {!submitting && <Link to={`/peminjaman/${id}/edit`} className="rounded-lg border bg-white px-4 py-2 text-sm font-semibold">Edit Pengajuan</Link>}
+          <button type="button" disabled={submitting} onClick={handleDelete} className="rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-semibold text-rose-700 disabled:opacity-50">Hapus Pengajuan</button>
+        </div>
+      )}
 
       <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">

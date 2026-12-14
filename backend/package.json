@@ -9,7 +9,7 @@
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "test": "node --test tests/unit.test.js",
+    "test": "node --test tests/unit.test.js tests/anggota3.test.js",
     "test:db": "node --test tests/integration.test.js"
   },
   "prisma": {
